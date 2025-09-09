@@ -1,6 +1,6 @@
 import { Appearance, Dimensions, I18nManager, PixelRatio } from 'react-native'
+import type { UniwindRuntime as UniwindRuntimeType } from '../core/types'
 import { ColorScheme, Orientation } from '../types'
-import type { UniwindRuntime as UniwindRuntimeType } from './types'
 
 const window = Dimensions.get('window')
 
@@ -20,3 +20,16 @@ export const UniwindRuntime = {
         right: 0,
     },
 } as UniwindRuntimeType
+
+Dimensions.addEventListener('change', ({ window }) => {
+    UniwindRuntime.screen = {
+        width: window.width,
+        height: window.height,
+    }
+
+    UniwindRuntime.orientation = window.width > window.height ? Orientation.Landscape : Orientation.Portrait
+})
+
+Appearance.addChangeListener(({ colorScheme }) => {
+    UniwindRuntime.colorScheme = (colorScheme ?? ColorScheme.Light) as ColorScheme
+})
