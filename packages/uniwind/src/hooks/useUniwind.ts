@@ -1,18 +1,15 @@
 import { useEffect, useState } from 'react'
-import { UniwindStore } from '../core/native'
-import { UniwindRuntime } from '../core/native/runtime'
-import { StyleDependency } from '../types'
+import { Uniwind } from '../core'
+import { CSSListener } from '../core/web'
 
 export const useUniwind = () => {
-    const [theme, setTheme] = useState(UniwindRuntime.currentThemeName)
+    const [theme, setTheme] = useState(Uniwind.currentTheme)
 
     useEffect(() => {
-        const listner = UniwindStore.subscribe(() => {
-            setTheme(UniwindRuntime.currentThemeName)
-        }, [StyleDependency.Theme])
+        const dispose = CSSListener.addThemeListener(() => setTheme(Uniwind.currentTheme))
 
         return () => {
-            listner()
+            dispose()
         }
     }, [])
 
